@@ -1,0 +1,11 @@
+.env
+demo_tokens.json
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+dist/
+build/
+.tmp/
+*.zip
+

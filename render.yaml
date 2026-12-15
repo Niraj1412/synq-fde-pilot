@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: synq-fde-pilot
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /readyz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CREDENTIALS_JSON
+        sync: false
