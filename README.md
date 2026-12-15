@@ -38,6 +38,8 @@ python scripts/verify_database.py
 
 The credential generator preserves an existing gitignored `.env`, appends `CREDENTIALS_JSON`, and creates the matching gitignored `demo_tokens.json` file without printing secrets. It refuses to rotate existing credentials implicitly. The application uses the pooled `DATABASE_URL`. The migration runner loads `.env` and prefers the direct `MIGRATION_DATABASE_URL`, falling back to `DATABASE_URL` for local development. Tests use `TEST_DATABASE_URL` or the compose default.
 
+Rotate all six demo bearer credentials explicitly with `python scripts/generate_credentials.py --rotate`, then replace the hosted `CREDENTIALS_JSON` secret and repeat the smoke checks. The command preserves database URLs and never prints token values.
+
 Replay the supplied fixture in a second shell:
 
 ```powershell
@@ -93,3 +95,5 @@ Database migrations are forward-only and applied before app rollout. To stop a b
 ## Assistant disclosure
 
 Coding assistance helped draft the service structure, SQL, tests, and documentation. I personally reviewed the transaction and authorization boundaries and ran the complete suite against real PostgreSQL. The first real run caught an invalid NUL-delimited advisory-lock key; it was replaced with a canonical JSON lock key and the suite was rerun. Before submitting, the candidate should be able to explain and modify every path, especially `ingest_event`.
+
+A short recording outline is available in [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md); record it in your own words so the personal-verification statements remain accurate.

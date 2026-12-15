@@ -31,4 +31,4 @@ applied, applied, stale, applied, applied, expected 409
 
 The final Alder Finance query for Kite Bearings returned `conflicting_evidence` with exact citations from `terms-01` revision 3 (`net 45`) and `terms-02` revision 1 (`net 30`). This is the correct result because newer revision only replaces its own document.
 
-This is local fallback evidence, not Neon deployment evidence. Neon proof still needs to be captured in `DEPLOYMENT_EVIDENCE.md` using the candidate's account and hosting environment.
+This is the repeatable local fallback record. Hosted Neon and Render proof is recorded separately in `DEPLOYMENT_EVIDENCE.md` with all credentials and connection strings redacted.
