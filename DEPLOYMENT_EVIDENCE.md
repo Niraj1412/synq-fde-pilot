@@ -21,14 +21,19 @@ Complete this after deploying; redact all credentials and connection strings.
 
 ## Service
 
-- Hosting platform and immutable release/image identifier:
-- Public or temporary demo URL:
+- Hosting platform: Render Web Service (Docker, Singapore, free plan)
+- Immutable release: Git commit `8bc9706608b728fafd4c7a51a04aa3814bfdd3cc`; Render deploy `dep-dcgirt0473hc73agfcn0`
+- Public demo URL: `https://synq-fde-pilot.onrender.com`
+- Deploy result: `Deploy succeeded | Live` on 15 December 2026; duration `1m 37s`
+- Hosted `/readyz`: HTTP 200, `{"status":"ready"}`
+- Hosted authenticated ingestion retry: HTTP 200, `{"status":"retry"}`
 - Local service against pooled Neon production `/readyz`: `{"status":"ready"}`
 - Fixture replay summary: `applied, applied, applied, stale, retry, duplicate_revision, applied, applied, stale, applied, applied, expected 409`
 - Alder Operations: `answered`, net 30, citation `terms-02` revision 1
 - Alder Finance: `conflicting_evidence`, citations `terms-01` revision 3 (net 45) and `terms-02` revision 1 (net 30)
 - Birch Operations: `answered`, net 90, citation `terms-01` revision 1
 - Isolation result: Alder and Birch records with identical supplier/document IDs remained separate; Operations did not receive Alder Finance-only evidence
+- Hosted answer smoke checks reproduced all three answer results above with HTTP 200 responses.
 
 ## Rollback rehearsal
 
