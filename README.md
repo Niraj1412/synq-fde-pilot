@@ -14,7 +14,7 @@ Withdrawals are current-document tombstones. A delayed lower upsert is recorded 
 
 `POST /answers` queries only the credential's company and permitted current rows. It never falls back to an older revision. A payment term must occupy an entire line matching `Payment terms: net N days.` with positive `N`. Agreement produces an answer, disagreement produces all citations without choosing a value, and absent/inaccessible evidence produces the same insufficient-evidence shape.
 
-## Local setup
+## Local setup 
 
 Requirements: Python 3.12 and Docker.
 
